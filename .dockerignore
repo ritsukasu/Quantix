@@ -1,0 +1,15 @@
+.env
+.web
+.states
+.venv
+__pycache__
+*.pyc
+quantix.db
+quantix.db-journal
+uploaded_files
+.git
+.github
+.pytest_cache
+node_modules
+docs
+tests
