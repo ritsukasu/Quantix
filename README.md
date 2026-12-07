@@ -80,10 +80,7 @@ reflex run
 
 Open http://localhost:3000. For a quick local trial without Supabase, set `QUANTIX_ALLOW_SQLITE=1`.
 
-| Account | Username | Password |
-| --- | --- | --- |
-| Administrator | `admin` | `admin123` |
-| Customer | `demo` | `demo123` |
+Create an account and explore.
 
 These are local defaults. Set `QUANTIX_ADMIN_PASSWORD` before the first run, or change it later with `python scripts/set_admin_password.py`.
 
