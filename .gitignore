@@ -1,0 +1,16 @@
+.web
+*.py[cod]
+.states
+assets/external/
+.env
+.web/
+.venv/
+venv/
+__pycache__/
+*.db
+uploaded_files/
+assets/avatars/
+.pytest_cache/
+.ruff_cache/
+dump.rdb
+.unslopovich/

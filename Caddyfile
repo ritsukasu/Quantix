@@ -1,0 +1,17 @@
+{$QUANTIX_DOMAIN:localhost} {
+	reverse_proxy app:10000 {
+		health_uri /healthz
+		health_interval 15s
+		health_timeout 3s
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

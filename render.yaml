@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: quantix
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    envVars:
+      - key: QUANTIX_LOG_FORMAT
+        value: json
+      - key: QUANTIX_DB_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: QUANTIX_ADMIN_PASSWORD
+        sync: false
+      - key: QUANTIX_DEMO_PASSWORD
+        sync: false
+      - key: QUANTIX_ORIGINS
+        sync: false

@@ -1,0 +1,11 @@
+reflex==0.11.0
+sqlmodel
+greenlet
+psycopg[binary]
+python-dotenv
+pillow
+email-validator
+redis
+alembic
+sentry-sdk
+imageio-ffmpeg
