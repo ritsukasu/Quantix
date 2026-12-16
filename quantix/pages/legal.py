@@ -3,7 +3,7 @@
 import reflex as rx
 
 from ..components import MUTED, brand
-from ..i18n import T, language_picker
+from ..i18n import T, language_control
 
 UPDATED = "December 13, 2026"
 
@@ -103,7 +103,7 @@ def _legal_page(title: str, intro: str, items) -> rx.Component:
         rx.flex(
             rx.link(brand(), href="/", underline="none"),
             rx.spacer(),
-            language_picker("1"),
+            language_control(),
             align="center",
             class_name="legal-bar",
         ),

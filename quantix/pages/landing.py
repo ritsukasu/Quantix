@@ -2,7 +2,7 @@ import reflex as rx
 
 from ..catalog_seed import FEATURED, PRODUCTS
 from ..components import MUTED, brand
-from ..i18n import T, language_picker, pn
+from ..i18n import T, language_control, pn
 from ..states.auth import AuthState
 
 SECTIONS = (
@@ -105,7 +105,7 @@ def nav() -> rx.Component:
                 )
             ),
             rx.spacer(),
-            language_picker("1"),
+            language_control(),
             cta_link(
                 rx.cond(AuthState.is_authenticated, T("open_app"), T("sign_in")),
                 AuthState.home_path,

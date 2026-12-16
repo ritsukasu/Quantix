@@ -4,7 +4,7 @@ from ..theme import WHITE
 
 from ..catalog_seed import PRODUCTS
 from ..components import MUTED, brand, segmented
-from ..i18n import T, language_picker
+from ..i18n import T, language_control
 from ..states.auth import AuthState
 from .widgets import password_input
 
@@ -281,7 +281,7 @@ def login_page() -> rx.Component:
                         )
                     ),
                     rx.spacer(),
-                    language_picker("1"),
+                    language_control(),
                     align="center",
                     width="100%",
                 ),

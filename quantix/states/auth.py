@@ -89,13 +89,19 @@ class AuthState(FormGuardMixin, rx.State):
         return await asyncio.to_thread(self._expire, force)
 
     async def _apply_language(self) -> None:
-        """Signed-in visitors get their own saved language; first sign-in saves the one they were using."""
+        """A language picked in this browser before signing in carries over and is saved; otherwise the account's own applies."""
         lang = await self.get_state(LangState)
-        if self._language in LANGS:
+        if lang.picked in LANGS:
+            chosen = lang.picked
+        elif self._language in LANGS:
             lang.lang = self._language
+            return
         else:
-            self._language = lang.lang if lang.lang in LANGS else "en"
-            await asyncio.to_thread(services.set_language, self.user_id, self._language)
+            chosen = lang.lang if lang.lang in LANGS else "en"
+        lang.lang = chosen
+        if self._language != chosen:
+            self._language = chosen
+            await asyncio.to_thread(services.set_language, self.user_id, chosen)
 
     @rx.event
     async def login(self, form: dict[str, str]):
@@ -149,7 +155,6 @@ class AuthState(FormGuardMixin, rx.State):
     async def logout(self):
         token = self._token
         self.reset()
-        (await self.get_state(LangState)).lang = "en"
         yield rx.redirect("/login")
         await asyncio.to_thread(services.revoke_session, token)
 

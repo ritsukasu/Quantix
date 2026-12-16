@@ -587,9 +587,10 @@ TEXT.update({row[0]: dict(zip(LANGS, row, strict=True)) for row in (*BOOK, *MESS
 
 
 class LangState(rx.State):
-    """Guests keep their language only for the open tab, so it never reaches the next visitor; accounts save theirs."""
+    """The language lives in the open tab, so it survives logging out; accounts also save theirs."""
 
     lang: str = rx.SessionStorage("en", name="quantix_lang")
+    picked: str = rx.SessionStorage("", name="quantix_lang_picked")
 
     @rx.var
     def tr(self) -> dict[str, str]:
@@ -609,6 +610,7 @@ class LangState(rx.State):
         if code not in LANGS:
             return
         self.lang = code
+        self.picked = code
         from . import services
         from .states.auth import AuthState
 
@@ -681,23 +683,29 @@ def language_picker(size: str = "2") -> rx.Component:
     )
 
 
-def language_grid() -> rx.Component:
-    """Every language as a tappable tile. Used inside the phone drawer, where a pop-up menu cannot be reached."""
-    return rx.grid(
-        *[
-            rx.el.button(
-                code.upper(),
-                type="button",
-                title=NAMES[code],
-                aria_label=NAMES[code],
-                aria_pressed=LangState.lang == code,
-                class_name=rx.cond(LangState.lang == code, "lang-tile on", "lang-tile"),
-                on_click=LangState.set_code(code),
-            )
-            for code in LANGS
-        ],
-        columns="3",
-        gap="2",
-        width="100%",
-        class_name="lang-grid",
+def language_select(compact: bool = False) -> rx.Component:
+    """Every language in a dropdown. Full width in the phone drawer, compact in page headers."""
+    return rx.select.root(
+        rx.select.trigger(
+            width="100%",
+            aria_label="Language",
+            class_name="lang-select lang-select-sm" if compact else "lang-select",
+        ),
+        rx.select.content(
+            *[rx.select.item(NAMES[code], value=code) for code in LANGS],
+            position="popper",
+            class_name="lang-select-menu",
+        ),
+        value=LangState.lang,
+        on_change=LangState.set_code,
+        size="3",
+        width="9.5rem" if compact else "100%",
+    )
+
+
+def language_control() -> rx.Component:
+    """Menu on desktop, dropdown on phones and tablets."""
+    return rx.fragment(
+        rx.desktop_only(language_picker("1")),
+        rx.mobile_and_tablet(language_select(compact=True)),
     )

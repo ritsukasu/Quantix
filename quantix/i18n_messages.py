@@ -693,4 +693,28 @@ MESSAGES: tuple[tuple[str, str, str, str, str, str], ...] = (
         "已为该顾客保存额外次数。",
         "Usos extra guardados para ese cliente.",
     ),
+    (
+        "Username or email",
+        "Username o email",
+        "사용자 이름 또는 이메일",
+        "ユーザー名またはメール",
+        "用户名或邮箱",
+        "Usuario o correo",
+    ),
+    (
+        "Enter your password",
+        "Ilagay ang password mo",
+        "비밀번호를 입력하세요",
+        "パスワードを入力",
+        "输入密码",
+        "Escribe tu contraseña",
+    ),
+    (
+        "Forgot your password?",
+        "Nakalimutan ang password?",
+        "비밀번호를 잊으셨나요?",
+        "パスワードをお忘れですか？",
+        "忘记密码？",
+        "¿Olvidaste tu contraseña?",
+    ),
 )

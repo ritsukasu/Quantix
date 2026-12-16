@@ -4,7 +4,7 @@ import reflex as rx
 
 from .theme import INK, WHITE
 
-from .i18n import T, language_grid, language_picker
+from .i18n import T, language_picker, language_select
 from .schemas import ProductView
 from .states.auth import AuthState
 from .states.notifications import NotifyState
@@ -203,7 +203,7 @@ def sidebar_body() -> rx.Component:
         rx.box(home_brand(), padding="0.25rem 0.5rem 1rem"),
         rx.cond(AuthState.is_admin, nav_group(ADMIN_NAV), nav_group(CUSTOMER_NAV)),
         rx.spacer(),
-        rx.mobile_and_tablet(language_grid()),
+        rx.mobile_and_tablet(language_select()),
         account_card(),
         height="100%",
         width="100%",
